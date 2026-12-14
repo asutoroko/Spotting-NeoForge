@@ -37,7 +37,9 @@ final class ClientCommands {
     private static int showVoice() {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return 0;
-        var mode = ClientSettings.VOICE_LANGUAGE.get();
+        var mode = ClientSettings.SPEC.isLoaded()
+                ? ClientSettings.VOICE_LANGUAGE.get()
+                : ClientSettings.VoiceLanguage.AUTO;
         String active = Rules.resolveVoiceLanguage(mode.name(), mc.getLanguageManager().getSelected());
         String activeLabel = active == null ? "OFF" : active.toUpperCase(Locale.ROOT);
         mc.player.displayClientMessage(
@@ -64,8 +66,10 @@ final class ClientCommands {
                     false);
             return 0;
         }
-        ClientSettings.VOICE_LANGUAGE.set(parsed);
-        ClientSettings.SPEC.save();
+        if (ClientSettings.SPEC.isLoaded()) {
+            ClientSettings.VOICE_LANGUAGE.set(parsed);
+            ClientSettings.SPEC.save();
+        }
         String active = Rules.resolveVoiceLanguage(parsed.name(), mc.getLanguageManager().getSelected());
         String activeLabel = active == null ? "OFF" : active.toUpperCase(Locale.ROOT);
         mc.player.displayClientMessage(
@@ -84,9 +88,10 @@ final class ClientCommands {
         var mc = Minecraft.getInstance();
         var player = mc.player;
         if (player == null) return 0;
-        String active = Rules.resolveVoiceLanguage(
-                ClientSettings.VOICE_LANGUAGE.get().name(),
-                mc.getLanguageManager().getSelected());
+        var mode = ClientSettings.SPEC.isLoaded()
+                ? ClientSettings.VOICE_LANGUAGE.get()
+                : ClientSettings.VoiceLanguage.AUTO;
+        String active = Rules.resolveVoiceLanguage(mode.name(), mc.getLanguageManager().getSelected());
         if (active == null) {
             player.displayClientMessage(
                     Component.translatableWithFallback(
@@ -97,7 +102,8 @@ final class ClientCommands {
             return 0;
         }
         String clean = target.toLowerCase(Locale.ROOT).trim();
-        ClientPlatform.speak(new Messages.Callout(clean, player.getX(), player.getEyeY(), player.getZ(), 48));
+        ClientPlatform.speak(new Messages.Callout(
+                player.getId(), clean, player.getX(), player.getEyeY(), player.getZ(), 48));
         return 1;
     }
 }

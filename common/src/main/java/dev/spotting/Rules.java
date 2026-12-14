@@ -9,6 +9,12 @@ public final class Rules {
     public static final byte THREAT_BOSS = 3;
     public static final byte THREAT_PLAYER = 4;
 
+    /**
+     * Base loudness calibration for TTSMaker voice clips (mastered around -16 LUFS)
+     * so default voice_volume = 1.0 sits comfortably alongside vanilla sounds.
+     */
+    public static final float VOICE_BASE_GAIN = 0.55f;
+
     private static final String[] DIRECTIONS = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
 
     private Rules() {}
@@ -53,6 +59,36 @@ public final class Rules {
 
     public static String voiceName(String namespace, String path) {
         return "minecraft".equals(namespace) ? path : "monster";
+    }
+
+    /**
+     * Constant, comfortable volume for the spotter's own callout regardless of movement speed.
+     */
+    public static float selfVoiceVolume(double volumeMultiplier) {
+        if (volumeMultiplier <= 0.0) return 0.0f;
+        double scaled = VOICE_BASE_GAIN * volumeMultiplier;
+        return (float) Math.max(0.05, Math.min(1.0, scaled));
+    }
+
+    /**
+     * Smooth distance-attenuated volume for teammates hearing another player's callout.
+     * Keeps a steady plateau within 4 blocks (no close-range ear blast or abrupt drop when moving),
+     * then attenuates smoothly out to the configured voice radius.
+     */
+    public static float teammateVoiceVolume(double distance, int radius, double volumeMultiplier) {
+        if (radius <= 0 || volumeMultiplier <= 0.0) return 0.0f;
+        double maxRange = Math.max(1.0, radius);
+        if (distance >= maxRange) return 0.0f;
+        double closePlateau = Math.min(4.0, maxRange * 0.25);
+        double factor;
+        if (distance <= closePlateau) {
+            factor = 1.0;
+        } else {
+            double t = 1.0 - (distance - closePlateau) / (maxRange - closePlateau);
+            factor = 0.08 + 0.92 * t;
+        }
+        double scaled = VOICE_BASE_GAIN * factor * volumeMultiplier;
+        return (float) Math.max(0.0, Math.min(1.0, scaled));
     }
 
     /**

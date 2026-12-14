@@ -4,15 +4,17 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.spotting.Messages;
 import dev.spotting.Rules;
 import dev.spotting.Spotting;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -26,12 +28,18 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 final class ClientPlatform {
+    private static final Map<Integer, SoundInstance> ACTIVE_CALLOUTS = new HashMap<>();
+
     static void registerConfigScreen(ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
 
     static void registerEvents(IEventBus forgeBus) {
         forgeBus.addListener(ClientCommands::register);
+    }
+
+    static void reset() {
+        ACTIVE_CALLOUTS.clear();
     }
 
     static KeyMapping register(RegisterKeyMappingsEvent event) {
@@ -52,7 +60,9 @@ final class ClientPlatform {
 
     static void speak(Messages.Callout voice) {
         var mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null) return;
+        var player = mc.player;
+        var level = mc.level;
+        if (player == null || level == null) return;
         String configured = ClientSettings.SPEC.isLoaded()
                 ? ClientSettings.VOICE_LANGUAGE.get().name()
                 : ClientSettings.VoiceLanguage.AUTO.name();
@@ -60,16 +70,38 @@ final class ClientPlatform {
         if (lang == null) return;
         var sounds = mc.getSoundManager();
         String prefix = "voice/" + lang + "/";
-        var key = ResourceLocation.fromNamespaceAndPath(Spotting.ID, prefix + voice.name());
-        if (sounds.getSoundEvent(key) == null) {
+        var key = ResourceLocation.tryBuild(Spotting.ID, prefix + voice.name());
+        if (key == null || sounds.getSoundEvent(key) == null) {
             key = ResourceLocation.fromNamespaceAndPath(Spotting.ID, prefix + "monster");
         }
-        // Vanilla uses max(1, volume) * attenuation_distance for positional audio.
+
+        // Prevent the same spotter's callouts from overlapping and doubling volume.
+        ACTIVE_CALLOUTS.values().removeIf(sound -> !sounds.isActive(sound));
+        SoundInstance previous = ACTIVE_CALLOUTS.remove(voice.spotterId());
+        if (previous != null) {
+            sounds.stop(previous);
+        }
+
         double volMul = ClientSettings.SPEC.isLoaded() ? ClientSettings.VOICE_VOLUME.get() : 1.0;
-        float volume = (float) (Math.max(1f, voice.radius() / 48f) * volMul);
         float pitch = ClientSettings.SPEC.isLoaded() ? ClientSettings.VOICE_PITCH.get().floatValue() : 1.0f;
-        sounds.play(new SimpleSoundInstance(SoundEvent.createVariableRangeEvent(key), SoundSource.VOICE,
-                volume, pitch, RandomSource.create(), voice.x(), voice.y(), voice.z()));
+
+        SoundInstance instance;
+        if (voice.spotterId() == player.getId()) {
+            // Self callout: head-relative, non-positional sound with balanced loudness
+            // so standing still and moving fast sound identical and never lag behind.
+            float selfVolume = Rules.selfVoiceVolume(volMul);
+            instance = new SimpleSoundInstance(
+                    key, SoundSource.VOICE, selfVolume, pitch, RandomSource.create(),
+                    false, 0, SoundInstance.Attenuation.NONE, 0.0, 0.0, 0.0, true);
+        } else {
+            // Teammate callout: 3D directional sound that follows the spotter's live position.
+            instance = new CalloutSoundInstance(
+                    key, level, voice.spotterId(),
+                    voice.x(), voice.y(), voice.z(),
+                    voice.radius(), volMul, pitch);
+        }
+        ACTIVE_CALLOUTS.put(voice.spotterId(), instance);
+        sounds.play(instance);
     }
 
     static void onNotice(Messages.Notice notice) {
@@ -85,7 +117,7 @@ final class ClientPlatform {
                 case Rules.THREAT_NEUTRAL -> 1.55f;
                 default -> 1.75f;
             };
-            float pingVolume = notice.isSpotter() ? 0.25f : 0.16f;
+            float pingVolume = notice.isSpotter() ? 0.22f : 0.14f;
             mc.getSoundManager().play(SimpleSoundInstance.forUI(
                     SoundEvents.AMETHYST_BLOCK_CHIME, pingPitch, pingVolume));
         }
@@ -130,7 +162,7 @@ final class ClientPlatform {
         }
     }
 
-    static void onCooldown(long remainingTicks) {
+    static void onCooldown(long remainingTicks, boolean playBeep) {
         var mc = Minecraft.getInstance();
         var player = mc.player;
         if (player == null) return;
@@ -141,7 +173,7 @@ final class ClientPlatform {
                         "Spotting on cooldown (%1$ss)",
                         seconds).withStyle(ChatFormatting.GRAY),
                 true);
-        if (!ClientSettings.SPEC.isLoaded() || ClientSettings.TACTICAL_PING.get()) {
+        if (playBeep && (!ClientSettings.SPEC.isLoaded() || ClientSettings.TACTICAL_PING.get())) {
             mc.getSoundManager().play(SimpleSoundInstance.forUI(
                     SoundEvents.UI_BUTTON_CLICK.value(), 0.6f, 0.15f));
         }

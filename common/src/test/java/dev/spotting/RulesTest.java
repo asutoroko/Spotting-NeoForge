@@ -69,4 +69,24 @@ public class RulesTest {
         check("0.5".equals(Rules.formatCooldownSeconds(9)));
         check("0.1".equals(Rules.formatCooldownSeconds(1)));
     }
+
+    @org.junit.Test public void voiceVolumeCalibration() {
+        float selfDefault = Rules.selfVoiceVolume(1.0);
+        check(Math.abs(selfDefault - Rules.VOICE_BASE_GAIN) < 0.001f);
+        check(Rules.selfVoiceVolume(2.0) <= 1.0f);
+        check(Rules.selfVoiceVolume(0.1) >= 0.05f);
+        check(Rules.selfVoiceVolume(0.0) == 0.0f);
+
+        // Close range (0m .. 4m) holds steady comfortable gain without blasting or sudden dropoff
+        float at0 = Rules.teammateVoiceVolume(0.0, 48, 1.0);
+        float at4 = Rules.teammateVoiceVolume(4.0, 48, 1.0);
+        float at24 = Rules.teammateVoiceVolume(24.0, 48, 1.0);
+        float at47 = Rules.teammateVoiceVolume(47.0, 48, 1.0);
+        float at48 = Rules.teammateVoiceVolume(48.0, 48, 1.0);
+        check(Math.abs(at0 - selfDefault) < 0.001f);
+        check(Math.abs(at4 - at0) < 0.001f);
+        check(at24 < at4 && at24 > at47);
+        check(at47 > 0.0f && at48 == 0.0f);
+        check(Rules.teammateVoiceVolume(10.0, 0, 1.0) == 0.0f);
+    }
 }

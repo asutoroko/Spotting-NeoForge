@@ -56,7 +56,7 @@ public final class Spotting {
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
-        var channel = event.registrar("2");
+        var channel = event.registrar("3");
         channel.playToServer(Messages.Request.TYPE, Messages.Request.CODEC, (message, ctx) -> {
             if (ctx.player() instanceof ServerPlayer player) spot(player);
         });
@@ -116,7 +116,7 @@ public final class Spotting {
         int radius = Settings.VOICE_RADIUS.get();
         if (radius == 0) return;
         String name = Rules.voiceName(typeKey.getNamespace(), typeKey.getPath());
-        var audio = new Messages.Callout(name, player.getX(), player.getEyeY(), player.getZ(), radius);
+        var audio = new Messages.Callout(player.getId(), name, player.getX(), player.getEyeY(), player.getZ(), radius);
         for (Player listener : player.level().players()) {
             if (listener instanceof ServerPlayer other && Rules.within(other.distanceToSqr(player), radius)) {
                 PacketDistributor.sendToPlayer(other, audio);
@@ -161,6 +161,7 @@ public final class Spotting {
         Vec3 impact = null;
         for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, bounds)) {
             if (entity == player || !entity.isAlive() || entity.isSpectator()
+                    || entity.isInvisibleTo(player)
                     || entity instanceof ArmorStand || entity == player.getVehicle()) continue;
             var box = entity.getBoundingBox().inflate(0.1);
             var hit = box.contains(eye) ? eye : box.clip(eye, end).orElse(null);

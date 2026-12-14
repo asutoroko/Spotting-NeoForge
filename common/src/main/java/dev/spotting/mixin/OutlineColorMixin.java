@@ -13,7 +13,7 @@ abstract class OutlineColorMixin {
     private void spotting$teamColor(CallbackInfoReturnable<Integer> result) {
         Entity self = (Entity) (Object) this;
         // Guard against integrated server threads touching client state in singleplayer.
-        if (self.level().isClientSide() && self.getTeam() == null) {
+        if (self.level() != null && self.level().isClientSide() && self.getTeam() == null) {
             int color = SpottingClient.outlineColor(self);
             if (color >= 0) result.setReturnValue(color);
         }

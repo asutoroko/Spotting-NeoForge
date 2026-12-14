@@ -16,20 +16,20 @@ Licensed under the [MIT License](LICENSE). See [1.21.1/src/main/resources/CREDIT
 
 | Minecraft | Mod Version | NeoForge | Java | Status | Artifact |
 | --- | --- | --- | --- | --- | --- |
-| **1.21.1** | **v1.1.0** | 21.1.268 | 21 | **Active / Recommended** | `spotting-neoforge-1.21.1-1.1.0.jar` |
+| **1.21.1** | **v1.1.1** | 21.1.268 | 21 | **Active / Recommended** | `spotting-neoforge-1.21.1-1.1.1.jar` |
 | 26.1 | v1.0.0 | 26.1.0.19-beta | 25 | *Original initial state (not yet updated)* | `spotting-neoforge-26.1-1.0.0.jar` |
 
-> **Note on Minecraft 26.1:** The `26.1` module is currently kept in its original `v1.0.0` state and has not yet been updated to `v1.1.0` due to limited time. All new voice lines, client configuration, threat-colored outlines, and tactical features below apply to **Minecraft 1.21.1 (`v1.1.0`)**.
+> **Note on Minecraft 26.1:** The `26.1` module is currently kept in its original `v1.0.0` state and has not yet been updated to `v1.1.x` due to limited time. All new voice lines, client configuration, threat-colored outlines, and tactical features below apply to **Minecraft 1.21.1 (`v1.1.1`)**.
 
 ---
 
-### Highlights in Minecraft 1.21.1 · v1.1.0
+### Highlights in Minecraft 1.21.1 · v1.1.1
 
 #### 1. Built-in Trilingual Girl-Voice Callouts (276 Clips)
 - **Complete 3-language voice pack**: **92 Chinese + 92 English + 92 Japanese** clean young-female voice callouts generated via [TTSMaker](https://ttsmaker.cn/), encoded as crisp 24 kHz mono Ogg/Vorbis with natural loudness normalization (no robotic radio distortion).
 - **Modded creatures supported automatically**: Any non-vanilla living entity (`namespace != minecraft`) automatically uses the generic *"Monster spotted!"* / *"那里有怪物！"* / *"モンスターを発見！"* callout, while text notices still display the creature's localized species name (and custom name if present).
 - **Smart language fallback**: Under `AUTO` mode, Chinese locales use Chinese, Japanese locales use Japanese, and **all other languages automatically fall back to English**.
-- **Positional audio**: Voices originate from the spotter's position and attenuate naturally over 48 blocks (configurable server-side).
+- **Balanced, entity-following audio**: Your own callouts play head-relative at a calibrated, comfortable loudness so standing still, sprinting, or flying sound identical and never lag behind. Teammates' callouts track their live position in 3D stereo space and attenuate smoothly out to `voice_radius` (48 blocks by default).
 
 | Target | English | Chinese | Japanese |
 | --- | --- | --- | --- |
@@ -75,8 +75,8 @@ Under the **Adventure** advancement tab, each player's successful spot count is 
 
 ### Installation & Server Config
 
-1. Download `spotting-neoforge-1.21.1-1.1.0.jar` from GitHub Releases, Modrinth, or `dist/1.21.1/`. Remove any older Spotting JAR first.
-2. Put the JAR into your `mods` folder. For multiplayer, install **the exact same version on both server and all clients** (protocol `v2`).
+1. Download `spotting-neoforge-1.21.1-1.1.1.jar` from GitHub Releases, Modrinth, or `dist/1.21.1/`. Remove any older Spotting JAR first.
+2. Put the JAR into your `mods` folder. For multiplayer, install **the exact same version on both server and all clients** (protocol `v3`).
 3. Rebind the key anytime under **Options → Controls → Key Binds → Spotting** (default: **C**). Adjust voice volume via **Music & Sounds → Voice** or the in-game mod config.
 
 Server settings are generated in `config/spotting-server.toml`:
@@ -124,20 +124,20 @@ If you encounter any bugs, please contact: [cerquarti@163.com](mailto:cerquarti@
 
 | Minecraft | 模组版本 | NeoForge | Java | 当前状态 | 模组文件 |
 | --- | --- | --- | --- | --- | --- |
-| **1.21.1** | **v1.1.0** | 21.1.268 | 21 | **主力维护 / 推荐使用** | `spotting-neoforge-1.21.1-1.1.0.jar` |
+| **1.21.1** | **v1.1.1** | 21.1.268 | 21 | **主力维护 / 推荐使用** | `spotting-neoforge-1.21.1-1.1.1.jar` |
 | 26.1 | v1.0.0 | 26.1.0.19-beta | 25 | *原始初始状态（暂未更新）* | `spotting-neoforge-26.1-1.0.0.jar` |
 
-> **关于 Minecraft 26.1 的说明**：`26.1` 目录目前保持在最初的原始状态（`v1.0.0`），暂时没有时间同步完善。以下所有新版三语少女音、客户端配置界面、威胁着色轮廓与指令功能均面向 **Minecraft 1.21.1（`v1.1.0`）**。
+> **关于 Minecraft 26.1 的说明**：`26.1` 目录目前保持在最初的原始状态（`v1.0.0`），暂时没有时间同步完善。以下所有新版三语少女音、客户端配置界面、威胁着色轮廓与指令功能均面向 **Minecraft 1.21.1（`v1.1.1`）**。
 
 ---
 
-### Minecraft 1.21.1 · v1.1.0 核心特色
+### Minecraft 1.21.1 · v1.1.1 核心特色
 
 #### 1. 内置中 / 英 / 日全套少女音播报（共 276 条）
 - **三语全覆盖**：通过 [TTSMaker](https://ttsmaker.cn/) 制作 **92 条中文 + 92 条英文 + 92 条日文** 清脆少女音播报（24 kHz 单声道 Ogg/Vorbis，采用自然人声响度标准化，去除旧版机械颤音滤镜）。
 - **完美兼容其他模组生物**：凡非原版（`minecraft` 命名空间以外）的存活生物，语音一律统一播报为 **“那里有怪物！” / "Monster spotted!" / "モンスターを発見！"**；文字提示仍会自动显示该模组生物的本地化名称（有自定义命名时同时展示）。
 - **智能语种回退**：在默认的 `AUTO` 模式下，简体/繁体/文言等中文语言使用中文播报，日语使用日文播报，**中、英、日以外的所有其他语言一律自动使用英语播报**。
-- **空间定位音效**：声音从索敌者位置发出，在同维度 48 格（可配置）内自然衰减，按键者本人与附近队友均可听到。
+- **均衡跟随音效**：自己触发索敌时采用随身柔和基准音量（无论静止、疾跑还是鞘翅高速飞行，音量完全一致且绝不滞后在原地）；附近队友的播报则每 tick 实时跟随队友位置并保留 3D 方向感，在 `voice_radius`（默认 48 格）内平滑衰减。
 
 | 目标 | 中文 | 英文 | 日文 |
 | --- | --- | --- | --- |
@@ -183,8 +183,8 @@ If you encounter any bugs, please contact: [cerquarti@163.com](mailto:cerquarti@
 
 ### 安装与服务端配置
 
-1. 从 GitHub Releases、Modrinth 或仓库的 `dist/1.21.1/` 获取 `spotting-neoforge-1.21.1-1.1.0.jar`，升级前先移除旧版 Spotting JAR。
-2. 放入 `mods` 文件夹。联机时**服务端和所有客户端须安装同一版本**（网络协议升级为 `v2`）。
+1. 从 GitHub Releases、Modrinth 或仓库的 `dist/1.21.1/` 获取 `spotting-neoforge-1.21.1-1.1.1.jar`，升级前先移除旧版 Spotting JAR。
+2. 放入 `mods` 文件夹。联机时**服务端和所有客户端须安装同一版本**（网络协议升级为 `v3`）。
 3. 可在「选项 → 控制 → 按键绑定 → 索敌」修改按键（默认 **C**），在「音乐和声音 → 声音 / Voice」或模组配置界面调整音量。
 
 首次进入世界后会生成服务端配置 `config/spotting-server.toml`：

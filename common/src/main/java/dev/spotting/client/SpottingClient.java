@@ -25,6 +25,7 @@ public final class SpottingClient {
     private static final Map<UUID, Visible> marks = new HashMap<>();
     private static long clock;
     private static long cooldownUntil;
+    private static long lastCooldownBeep = -20;
     private KeyMapping spot;
 
     public SpottingClient(IEventBus bus, ModContainer container) {
@@ -58,13 +59,17 @@ public final class SpottingClient {
             if (!marks.isEmpty()) marks.values().removeIf(v -> v.expires <= clock);
         }
         if (spot == null) return;
+        boolean clicked = false;
         while (spot.consumeClick()) {
-            if (mc.screen == null && mc.player != null && mc.level != null && !mc.isPaused()) {
-                if (clock < cooldownUntil) {
-                    ClientPlatform.onCooldown(cooldownUntil - clock);
-                } else {
-                    ClientPlatform.request();
-                }
+            clicked = true;
+        }
+        if (clicked && mc.screen == null && mc.player != null && mc.level != null && !mc.isPaused()) {
+            if (clock < cooldownUntil) {
+                boolean playBeep = clock - lastCooldownBeep >= 8;
+                if (playBeep) lastCooldownBeep = clock;
+                ClientPlatform.onCooldown(cooldownUntil - clock, playBeep);
+            } else {
+                ClientPlatform.request();
             }
         }
     }
@@ -73,6 +78,8 @@ public final class SpottingClient {
         marks.clear();
         clock = 0;
         cooldownUntil = 0;
+        lastCooldownBeep = -20;
+        ClientPlatform.reset();
     }
 
     public static boolean glowing(Entity target) {
@@ -86,7 +93,7 @@ public final class SpottingClient {
     }
 
     private static Visible activeMark(Entity target) {
-        if (marks.isEmpty() || !target.isAlive()) return null;
+        if (marks.isEmpty() || target == null || !target.isAlive()) return null;
         var mark = marks.get(target.getUUID());
         var player = Minecraft.getInstance().player;
         if (mark != null && player != null && target.level() == player.level()

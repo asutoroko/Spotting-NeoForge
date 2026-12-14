@@ -34,17 +34,18 @@ public final class Messages {
         public Type<Outline> type() { return TYPE; }
     }
 
-    public record Callout(String name, double x, double y, double z, int radius) implements CustomPacketPayload {
+    public record Callout(int spotterId, String name, double x, double y, double z, int radius) implements CustomPacketPayload {
         static final Type<Callout> TYPE = Platform.type("callout");
         static final StreamCodec<FriendlyByteBuf, Callout> CODEC = StreamCodec.of(
                 (buf, p) -> {
+                    buf.writeVarInt(p.spotterId);
                     buf.writeUtf(p.name);
                     buf.writeDouble(p.x);
                     buf.writeDouble(p.y);
                     buf.writeDouble(p.z);
                     buf.writeVarInt(p.radius);
                 },
-                buf -> new Callout(buf.readUtf(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readVarInt()));
+                buf -> new Callout(buf.readVarInt(), buf.readUtf(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readVarInt()));
         public Type<Callout> type() { return TYPE; }
     }
 
