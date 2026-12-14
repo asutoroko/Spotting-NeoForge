@@ -106,6 +106,10 @@ Server settings are generated in `config/spotting-server.toml`:
   3. `py tools/split-ttsmaker.py` — Automatically splits into 276 mono Vorbis clips and updates `sounds.json`.
   4. `py tools/check-voices.py <jar-path>` — Verifies all 276 packaged `.ogg` clips decode cleanly and are audible.
 
+### Bug Reports & Contact
+
+If you encounter any bugs, please contact: [cerquarti@163.com](mailto:cerquarti@163.com)
+
 ---
 
 <a id="简体中文"></a>
@@ -209,6 +213,10 @@ Server settings are generated in `config/spotting-server.toml`:
   2. 在 TTSMaker 设置 **1000ms 段落停顿** 转换三语音频，放入 `.work/ttsmaker/`（命名为 `zh.mp3`、`en.mp3`、`ja.mp3` 或 `.wav`）。
   3. 运行 `py tools/split-ttsmaker.py` 自动按静音切分为 276 条单声道 Vorbis `.ogg` 并刷新 `sounds.json`。
   4. 运行 `py tools/check-voices.py <JAR路径>` 校验全部 276 条音频索引、声道、可解码性与响度。
+
+### 问题反馈与联系
+
+如果有任何 bug，请联系：[cerquarti@163.com](mailto:cerquarti@163.com)
 
 ---
 
