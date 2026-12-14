@@ -1,8 +1,8 @@
-Spotting / 索敌 — unofficial NeoForge implementation.
-Gameplay reference: Nova Committee, https://github.com/Nova-Committee/Spotting
-No original mod code, artwork, or voice files are bundled.
-The Chinese creeper, zombie and generic monster callouts were synthesized using
-the Robin (natural) voice on https://acgn.ttson.cn/ and sped up to 1.12x.
-This is unofficial fan-made audio. The project's MIT license applies to its code.
-Other Chinese and English lines were synthesized with Microsoft Huihui and Zira.
-The voice model and speech engines are not included.
+Spotting (Unofficial NeoForge 1.21.1 Edition)
+
+Gameplay concept inspired by Nova Committee's Spotting:
+https://github.com/Nova-Committee/Spotting
+
+Voice callouts (Chinese, English, and Japanese):
+Generated via TTSMaker (https://ttsmaker.cn/), encoded as mono 24kHz Ogg/Vorbis.
+All non-vanilla / modded living entities fall back to the generic "monster" callout.

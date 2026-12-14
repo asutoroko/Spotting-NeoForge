@@ -9,9 +9,12 @@ final class WireChecks {
     static void verify() {
         check(Messages.Request.CODEC, Messages.Request.INSTANCE);
         UUID id = UUID.randomUUID();
-        check(Messages.Outline.CODEC, new Messages.Outline(id, 300, 500));
-        check(Messages.Outline.CODEC, new Messages.Outline(id, 0, 500));
+        check(Messages.Outline.CODEC, new Messages.Outline(id, 300, 500, Rules.THREAT_HOSTILE));
+        check(Messages.Outline.CODEC, new Messages.Outline(id, 0, 500, Rules.THREAT_BOSS));
         check(Messages.Callout.CODEC, new Messages.Callout("creeper", 10.5, 72.625, -40.25, 48));
+        check(Messages.Notice.CODEC, new Messages.Notice(
+                "Alex", true, "entity.minecraft.creeper", "minecraft:creeper", "",
+                Rules.THREAT_HOSTILE, 12.5, 64.0, -8.25, 40));
     }
 
     private static <T> void check(StreamCodec<FriendlyByteBuf, T> codec, T value) {

@@ -1,0 +1,31 @@
+{
+  "parent": "spotting:spot_100",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancement.spotting.spot_1000.title"
+    },
+    "description": {
+      "translate": "advancement.spotting.spot_1000.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spot_count": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "spot_count"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

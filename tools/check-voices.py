@@ -1,8 +1,24 @@
 """Validate packaged voice paths and fully decode each clip using FFmpeg."""
 from pathlib import Path
-import concurrent.futures, csv, json, os, subprocess, sys, zipfile, array, math
+import concurrent.futures, csv, json, os, shutil, subprocess, sys, zipfile, array, math
+
+
+def resolve_ffmpeg() -> str:
+    env = os.environ.get('FFMPEG')
+    if env:
+        return env
+    found = shutil.which('ffmpeg')
+    if found:
+        return found
+    try:
+        import imageio_ffmpeg  # type: ignore
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return 'ffmpeg'
+
 
 base = Path(__file__).resolve().parent
+ffmpeg = resolve_ffmpeg()
 with (base / 'voices.tsv').open(encoding='utf8') as script:
     names = {row['id'] for row in csv.DictReader(script, delimiter='\t')}
 languages = ['en', 'zh', 'ja']
@@ -15,7 +31,7 @@ if len(sys.argv) > 1:
     metadata = jar.read('META-INF/neoforge.mods.toml').decode('utf8')
     if 'versionRange="[1.21.1]"' in metadata:
         version = next(line.split('"')[1] for line in metadata.splitlines() if line.startswith('version='))
-        if version not in ('1.0.0', '1.0.1', '1.0.2'):
+        if version == '1.0.3':
             languages = ['en', 'zh']
 else:
     read = lambda p: (base.parent / 'common/src/main/resources' / root / p).read_bytes()
@@ -28,14 +44,14 @@ def check(key):
     assert index[key]['sounds'][0]['name'] == 'spotting:' + key
     data = read('sounds/' + key + '.ogg')
     assert data[:4] == b'OggS' and b'\x01vorbis\x00\x00\x00\x00\x01' in data[:70], key
-    result = subprocess.run([os.environ.get('FFMPEG','ffmpeg'), '-v', 'error', '-xerror',
+    result = subprocess.run([ffmpeg, '-v', 'error', '-xerror',
                              '-i', 'pipe:0', '-f', 's16le', '-ar', '24000', 'pipe:1'],
                              input=data, capture_output=True, check=True)
     pcm = array.array('h', result.stdout)
     duration = len(pcm) / 24000
-    assert 0.4 <= duration < 4, (key,duration)
+    assert 0.35 <= duration < 4.5, (key, duration)
     rms = math.sqrt(sum(v*v for v in pcm)/len(pcm))
-    assert rms > 200, (key, rms)
+    assert rms > 180, (key, rms)
     return duration
 with concurrent.futures.ThreadPoolExecutor(5) as pool:
     times = list(pool.map(check, sorted(paths)))

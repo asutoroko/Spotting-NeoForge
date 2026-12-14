@@ -1,10 +1,14 @@
 package dev.spotting;
 
+import com.mojang.serialization.Codec;
 import java.util.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
@@ -15,21 +19,35 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 @Mod(Spotting.ID)
 public final class Spotting {
     public static final String ID = "spotting";
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ID);
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> SPOT_COUNT =
+            ATTACHMENTS.register("spot_count", () -> AttachmentType.builder(() -> 0)
+                    .serialize(Codec.INT)
+                    .copyOnDeath()
+                    .build());
+
     private final Map<UUID, Mark> marks = new HashMap<>();
     private final Map<UUID, Long> ready = new HashMap<>();
     private long tick;
 
     public Spotting(IEventBus bus, ModContainer container) {
+        ATTACHMENTS.register(bus);
         container.registerConfig(ModConfig.Type.SERVER, Settings.SPEC);
         bus.addListener(this::registerPayloads);
         NeoForge.EVENT_BUS.addListener(this::onTick);
@@ -38,7 +56,7 @@ public final class Spotting {
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
-        var channel = event.registrar("1");
+        var channel = event.registrar("2");
         channel.playToServer(Messages.Request.TYPE, Messages.Request.CODEC, (message, ctx) -> {
             if (ctx.player() instanceof ServerPlayer player) spot(player);
         });
@@ -46,6 +64,8 @@ public final class Spotting {
                 (message, ctx) -> Messages.onOutline.accept(message));
         channel.playToClient(Messages.Callout.TYPE, Messages.Callout.CODEC,
                 (message, ctx) -> Messages.onCallout.accept(message));
+        channel.playToClient(Messages.Notice.TYPE, Messages.Notice.CODEC,
+                (message, ctx) -> Messages.onNotice.accept(message));
     }
 
     private void spot(ServerPlayer player) {
@@ -55,23 +75,79 @@ public final class Spotting {
         ready.put(id, tick + 1);
         LivingEntity target = aim(player, Settings.TRACE.get());
         if (target == null) return;
-        ready.put(id, tick + Math.max(1, Settings.COOLDOWN.get() * 20));
+        int configuredCdTicks = Settings.COOLDOWN.get() * 20;
+        ready.put(id, tick + Math.max(1, configuredCdTicks));
 
-        Mark mark = marks.computeIfAbsent(target.getUUID(), ignored -> new Mark(target));
+        int totalSpots = player.getData(SPOT_COUNT) + 1;
+        player.setData(SPOT_COUNT, totalSpots);
+        if (totalSpots >= 100) grantAdvancement(player, "spot_100");
+        if (totalSpots >= 1000) grantAdvancement(player, "spot_1000");
+
+        byte threat = classify(target);
+        Mark mark = marks.computeIfAbsent(target.getUUID(), ignored -> new Mark(target, threat));
+        mark.threat = threat;
         mark.expires = tick + Settings.DURATION.get() * 20L;
         mark.sync(tick, true);
         NeoForge.EVENT_BUS.post(new Spotted(player, target, mark.viewers));
 
+        var type = target.getType();
+        var typeKey = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        String spotterName = player.getName().getString();
+        String descId = target instanceof Player ? "" : type.getDescriptionId();
+        String regId = typeKey.toString();
+        String customName = target instanceof Player
+                ? target.getName().getString()
+                : (target.hasCustomName() ? target.getName().getString() : "");
+
+        var selfNotice = new Messages.Notice(
+                spotterName, true, descId, regId, customName, threat,
+                target.getX(), target.getY(), target.getZ(), configuredCdTicks);
+        PacketDistributor.sendToPlayer(player, selfNotice);
+
+        var otherNotice = new Messages.Notice(
+                spotterName, false, descId, regId, customName, threat,
+                target.getX(), target.getY(), target.getZ(), 0);
+        for (ServerPlayer viewer : mark.viewers) {
+            if (viewer != player && !viewer.isRemoved()) {
+                PacketDistributor.sendToPlayer(viewer, otherNotice);
+            }
+        }
+
         int radius = Settings.VOICE_RADIUS.get();
         if (radius == 0) return;
-        var type = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
-        String name = Rules.voiceName(type.getNamespace(), type.getPath());
+        String name = Rules.voiceName(typeKey.getNamespace(), typeKey.getPath());
         var audio = new Messages.Callout(name, player.getX(), player.getEyeY(), player.getZ(), radius);
         for (Player listener : player.level().players()) {
             if (listener instanceof ServerPlayer other && Rules.within(other.distanceToSqr(player), radius)) {
                 PacketDistributor.sendToPlayer(other, audio);
             }
         }
+    }
+
+    private static void grantAdvancement(ServerPlayer player, String path) {
+        var server = player.getServer();
+        if (server == null) return;
+        var holder = server.getAdvancements().get(Platform.id(path));
+        if (holder == null) return;
+        var progress = player.getAdvancements().getOrStartProgress(holder);
+        if (!progress.isDone()) {
+            player.getAdvancements().award(holder, "spot_count");
+        }
+    }
+
+    static byte classify(LivingEntity target) {
+        if (target instanceof Player) return Rules.THREAT_PLAYER;
+        if (target.getType().is(Tags.EntityTypes.BOSSES)
+                || (target instanceof Enemy && target.getMaxHealth() >= 100.0f)) {
+            return Rules.THREAT_BOSS;
+        }
+        if (target instanceof NeutralMob neutral) {
+            return neutral.isAngry() ? Rules.THREAT_HOSTILE : Rules.THREAT_NEUTRAL;
+        }
+        if (target instanceof Enemy || target.getType().getCategory() == MobCategory.MONSTER) {
+            return Rules.THREAT_HOSTILE;
+        }
+        return Rules.THREAT_FRIENDLY;
     }
 
     // The request carries no target, coordinates or distance. The server picks the
@@ -136,29 +212,39 @@ public final class Spotting {
     private static final class Mark {
         final LivingEntity target;
         final Set<ServerPlayer> viewers = new HashSet<>();
+        byte threat;
         long expires;
         int lastRadius;
 
-        Mark(LivingEntity target) { this.target = target; }
+        Mark(LivingEntity target, byte threat) {
+            this.target = target;
+            this.threat = threat;
+        }
 
         // Keep the recipient list current even when the target moves or someone
         // joins late. Only send packets on entry, exit, refresh or expiration.
         boolean sync(long now, boolean refresh) {
             int radius = Settings.RADIUS.get();
             boolean active = expires > now && target.isAlive() && !target.isRemoved();
+            boolean threatChanged = false;
+            if (active) {
+                byte currentThreat = classify(target);
+                threatChanged = currentThreat != threat;
+                threat = currentThreat;
+            }
             viewers.removeIf(viewer -> {
                 if (active && inRange(viewer, radius)) return false;
                 if (!viewer.isRemoved()) {
-                    PacketDistributor.sendToPlayer(viewer, new Messages.Outline(target.getUUID(), 0, radius));
+                    PacketDistributor.sendToPlayer(viewer, new Messages.Outline(target.getUUID(), 0, radius, threat));
                 }
                 return true;
             });
             if (!active) return false;
             for (var candidate : target.level().players()) {
                 if (candidate instanceof ServerPlayer viewer && inRange(viewer, radius)) {
-                    if (viewers.add(viewer) || refresh || lastRadius != radius) {
+                    if (viewers.add(viewer) || refresh || lastRadius != radius || threatChanged) {
                         PacketDistributor.sendToPlayer(viewer,
-                                new Messages.Outline(target.getUUID(), (int) (expires - now), radius));
+                                new Messages.Outline(target.getUUID(), (int) (expires - now), radius, threat));
                     }
                 }
             }

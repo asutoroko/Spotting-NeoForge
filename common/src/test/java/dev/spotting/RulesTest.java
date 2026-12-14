@@ -17,7 +17,22 @@ public class RulesTest {
             check("zh".equals(Rules.voiceLanguage(zh)));
         check("en".equals(Rules.voiceLanguage("en_gb")));
         check("en".equals(Rules.voiceLanguage("fr_fr")));
+        check("en".equals(Rules.voiceLanguage("ko_kr")));
+        check("en".equals(Rules.voiceLanguage("")));
+        check("en".equals(Rules.voiceLanguage(null)));
         check("ja".equals(Rules.voiceLanguage("ja_jp")));
+    }
+
+    @org.junit.Test public void configuredVoiceLanguage() {
+        check("zh".equals(Rules.resolveVoiceLanguage("AUTO", "zh_cn")));
+        check("ja".equals(Rules.resolveVoiceLanguage("AUTO", "ja_jp")));
+        check("en".equals(Rules.resolveVoiceLanguage("AUTO", "de_de")));
+        check("en".equals(Rules.resolveVoiceLanguage("AUTO", "ko_kr")));
+        check("zh".equals(Rules.resolveVoiceLanguage("ZH", "en_us")));
+        check("en".equals(Rules.resolveVoiceLanguage("EN", "zh_cn")));
+        check("ja".equals(Rules.resolveVoiceLanguage("JA", "zh_cn")));
+        check(Rules.resolveVoiceLanguage("OFF", "zh_cn") == null);
+        check("ja".equals(Rules.resolveVoiceLanguage(null, "ja_jp")));
     }
 
     @org.junit.Test public void bilingualCallouts() {
@@ -31,5 +46,27 @@ public class RulesTest {
         check("creeper".equals(Rules.voiceName("minecraft", "creeper")));
         check("monster".equals(Rules.voiceName("example", "creeper")));
         check("monster".equals(Rules.voiceName("example", "animals/goose")));
+    }
+
+    @org.junit.Test public void compassDirections() {
+        check("n".equals(Rules.compassDirection(0, -10)));
+        check("ne".equals(Rules.compassDirection(10, -10)));
+        check("e".equals(Rules.compassDirection(10, 0)));
+        check("se".equals(Rules.compassDirection(10, 10)));
+        check("s".equals(Rules.compassDirection(0, 10)));
+        check("sw".equals(Rules.compassDirection(-10, 10)));
+        check("w".equals(Rules.compassDirection(-10, 0)));
+        check("nw".equals(Rules.compassDirection(-10, -10)));
+    }
+
+    @org.junit.Test public void threatAndCooldown() {
+        check(Rules.threatColor(Rules.THREAT_BOSS) == 0xD966FF);
+        check(Rules.threatColor(Rules.THREAT_HOSTILE) == 0xFF5555);
+        check(Rules.threatColor(Rules.THREAT_NEUTRAL) == 0xFFDD55);
+        check(Rules.threatColor(Rules.THREAT_FRIENDLY) == 0x55FF88);
+        check(Rules.threatColor(Rules.THREAT_PLAYER) == 0x55EEFF);
+        check("2.0".equals(Rules.formatCooldownSeconds(40)));
+        check("0.5".equals(Rules.formatCooldownSeconds(9)));
+        check("0.1".equals(Rules.formatCooldownSeconds(1)));
     }
 }

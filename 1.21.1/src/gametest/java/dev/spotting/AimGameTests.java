@@ -31,6 +31,9 @@ public final class AimGameTests {
         helper.assertTrue(Spotting.aim(player, 120) == far, "skip dead or removed targets");
         player.setYRot(90);
         helper.assertTrue(Spotting.aim(player, 120) == null, "miss");
+        var server = helper.getLevel().getServer();
+        helper.assertTrue(server.getAdvancements().get(Platform.id("spot_100")) != null, "spot_100 advancement loaded");
+        helper.assertTrue(server.getAdvancements().get(Platform.id("spot_1000")) != null, "spot_1000 advancement loaded");
         helper.succeed();
     }
 }

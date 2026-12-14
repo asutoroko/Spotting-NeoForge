@@ -1,73 +1,218 @@
-# 索敌 / Spotting · NeoForge
+# Spotting / 索敌 · NeoForge
 
-这是参照 [Nova Committee 的 Spotting](https://github.com/Nova-Committee/Spotting) 玩法独立重写的非官方版本。按 **C** 标记准星指向的生物或其他玩家。使用原版的发光轮廓，女声播报已打包，无需 Vocalized、外置语音包、麦克风或在线语音服务。
+[English](#english) | [简体中文](#简体中文)
 
-本项目源码依照 [MIT License](LICENSE) 发布。1.21.1 的语音来源见 [CREDITS.txt](1.21.1/src/main/resources/CREDITS.txt)。26.1 使用的日语 Mei 语音模型另遵循 CC BY 3.0，署名信息见 [CREDITS.txt](common/src/main/resources/CREDITS.txt)。
+---
 
-## 安装
+<a id="english"></a>
 
-| Minecraft | 构建和测试所用 NeoForge | Java | 放入 mods 的文件 |
+## English
+
+An unofficial NeoForge tactical spotting mod independently rewritten from the gameplay concept of [Nova Committee's Spotting](https://github.com/Nova-Committee/Spotting). Press **C** to spot the living entity or player under your crosshair — highlight targets through walls with threat-colored outlines, receive distance & compass callouts, and hear built-in **Chinese, English, and Japanese young-female voice lines** out of the box with zero external voice packs, microphones, or online TTS dependencies.
+
+Licensed under the [MIT License](LICENSE). See [1.21.1/src/main/resources/CREDITS.txt](1.21.1/src/main/resources/CREDITS.txt) for audio credits.
+
+### Version Status
+
+| Minecraft | Mod Version | NeoForge | Java | Status | Artifact |
+| --- | --- | --- | --- | --- | --- |
+| **1.21.1** | **v1.1.0** | 21.1.268 | 21 | **Active / Recommended** | `spotting-neoforge-1.21.1-1.1.0.jar` |
+| 26.1 | v1.0.0 | 26.1.0.19-beta | 25 | *Original initial state (not yet updated)* | `spotting-neoforge-26.1-1.0.0.jar` |
+
+> **Note on Minecraft 26.1:** The `26.1` module is currently kept in its original `v1.0.0` state and has not yet been updated to `v1.1.0` due to limited time. All new voice lines, client configuration, threat-colored outlines, and tactical features below apply to **Minecraft 1.21.1 (`v1.1.0`)**.
+
+---
+
+### Highlights in Minecraft 1.21.1 · v1.1.0
+
+#### 1. Built-in Trilingual Girl-Voice Callouts (276 Clips)
+- **Complete 3-language voice pack**: **92 Chinese + 92 English + 92 Japanese** clean young-female voice callouts generated via [TTSMaker](https://ttsmaker.cn/), encoded as crisp 24 kHz mono Ogg/Vorbis with natural loudness normalization (no robotic radio distortion).
+- **Modded creatures supported automatically**: Any non-vanilla living entity (`namespace != minecraft`) automatically uses the generic *"Monster spotted!"* / *"那里有怪物！"* / *"モンスターを発見！"* callout, while text notices still display the creature's localized species name (and custom name if present).
+- **Smart language fallback**: Under `AUTO` mode, Chinese locales use Chinese, Japanese locales use Japanese, and **all other languages automatically fall back to English**.
+- **Positional audio**: Voices originate from the spotter's position and attenuate naturally over 48 blocks (configurable server-side).
+
+| Target | English | Chinese | Japanese |
 | --- | --- | --- | --- |
-| 1.21.1 | 21.1.268 | 21 | `spotting-neoforge-1.21.1-1.0.3.jar` |
-| 26.1 | 26.1.0.19-beta | 25 | `spotting-neoforge-26.1-1.0.0.jar` |
+| Creeper | Creeper spotted! | 那里有苦力怕！ | クリーパーを発見！ |
+| Any Modded Creature | Monster spotted! | 那里有怪物！ | モンスターを発見！ |
 
-1. 从 [GitHub Releases](https://github.com/asutoroko/Spotting-NeoForge/releases) 或 `dist` 下载上表对应的 JAR。升级时先移除旧版 JAR。26.1 版限定 Minecraft 26.1，不适用于 26.1.1 或 26.1.2。
-2. 单人游戏放进当前实例的 `mods` 文件夹。联机时服务端和所有客户端都要放同一版本。请移除旧版同 ID 的 Spotting。源码 ZIP 无需放入游戏。
-3. 启动后进入世界。可在「选项 → 控制 → 按键绑定 → 索敌」改键。若 C 与缩放模组冲突，改掉其中一个绑定。
-4. 在「音乐和声音」中调整「声音 / Voice」类别和主音量。
+#### 2. Per-Player Voice & Feedback Config (`config/spotting-client.toml` + In-Game UI)
+Every player can customize their own experience independently — either by editing `config/spotting-client.toml` or directly in-game via **Mods → Spotting → Config**:
 
-## 使用效果
+| Option | Default | Description |
+| --- | --- | --- |
+| `voice_language` | `AUTO` | Choose callout voice country/language: `AUTO`, `ZH`, `EN`, `JA`, or `OFF` |
+| `voice_volume` | `1.0` | Voice callout volume multiplier (`0.1` – `2.0`) |
+| `voice_pitch` | `1.0` | Fine-tune voice pitch (`0.75` – `1.35`) |
+| `notice_mode` | `CHAT` | Text notice display: `CHAT`, `ACTION_BAR`, `BOTH`, or `OFF` |
+| `show_distance_and_direction` | `true` | Append relative distance in meters & 8-way compass bearing (`18m · NE`) |
+| `colored_outline` | `true` | Color spotted outlines by threat tier when the target has no scoreboard team |
+| `tactical_ping` | `true` | Play a subtle tactical confirmation chime on spot & soft click on cooldown |
+| `swing_hand` | `true` | Swing main hand when pressing the spot key |
 
-### Minecraft 1.21.1 专属更新 · v1.0.3
+#### 3. Threat-Colored Outlines & Tactical Intel
+- **Threat-tier outline & text colors**:
+  - **Boss** (`c:bosses` tag or hostile with ≥ 100 max HP, e.g., Ender Dragon, Wither, Warden, modded bosses): **Bold Magenta** (`#D966FF`)
+  - **Hostile**: **Red** (`#FF5555`)
+  - **Neutral** (Wolf, Enderman, Piglin, Iron Golem, Bee): **Yellow** (`#FFDD55`) — **switches to Red in real time** if provoked while spotted!
+  - **Friendly**: **Green** (`#55FF88`)
+  - **Player**: **Cyan** (`#55EEFF`)
+- **Non-destructive**: Purely client-side outline injection; never adds Glowing potion effects and **never overrides existing scoreboard team colors**.
+- **Relative Distance & Compass**: Each teammate receives the distance and 8-way compass bearing calculated from **their own position** (e.g. `Alex spotted Creeper (18m · NE)`).
+- **Cooldown HUD**: Pressing the spot key during cooldown displays a non-intrusive ActionBar countdown (`Spotting on cooldown (1.4s)`). Missing a target incurs **no cooldown**.
 
-- 内置 92 条中文和 92 条英文播报。简体中文、繁体中文和文言等中文设置使用普通话。英语、日语及其他语言一律使用英文播报。
-- 已移除 1.21.1 安装包中的日语录音，保留日文按键说明和聊天翻译。切换游戏语言后，下次索敌即按新设置播放。
-- 26.1 仍提供中文、英文和日文播报，其他语言使用英文。
+#### 4. Client Commands for Instant Voice Switching & Audition
+- `/spotting voice` — Show current voice setting and active language.
+- `/spotting voice <auto|zh|en|ja|off>` — Instantly switch voice nationality, persist to `spotting-client.toml`, and play a live sample.
+- `/spotting preview [target]` — Audition any voice clip immediately (e.g. `/spotting preview creeper`, `/spotting preview ender_dragon`, `/spotting preview monster`).
 
-### Minecraft 1.21.1 专属更新 · v1.0.2
+#### 5. Persistent Advancements
+Under the **Adventure** advancement tab, each player's successful spot count is persisted across deaths and restarts:
+- **Keen Scout** (*Normal Task*): Successfully spot **100** targets.
+- **All-Seeing Tactician** (*Challenge*, rewards 500 XP): Successfully spot **1,000** targets.
 
-- 内置知更鸟自然音色的三条中文播报，语速为原试听的 1.12 倍，保持原音调。分别用于苦力怕、僵尸和其他模组生物的通用提示。
-- 使用中文游戏语言后直接生效。若已启用旧的知更鸟试听资源包，请将它停用，以免覆盖内置语音。其余中文台词和英文播报沿用此前的女声。
-- [试听这三条播报](dist/1.21.1/Robin-1.12x.wav) · [音频来源](1.21.1/src/main/resources/CREDITS.txt)
+---
 
-### Minecraft 1.21.1 专属更新 · [v1.0.1](RELEASE-1.0.1.md)
+### Installation & Server Config
 
-- 按 C 时主手挥动一次。只有服务端确认索敌成功后，聊天栏才显示发现提示，例如“欲见晓发现了苦力怕”。
-- 按键者与标记成功时处于发光范围内的同维度玩家各收到一次提示。关闭语音不影响聊天提示。
-- 原版和模组生物均显示本地化的种类名称。生物有自定义名字时同时显示名字和种类，缺少翻译时显示注册 ID。标记其他玩家会显示玩家名。
+1. Download `spotting-neoforge-1.21.1-1.1.0.jar` from GitHub Releases, Modrinth, or `dist/1.21.1/`. Remove any older Spotting JAR first.
+2. Put the JAR into your `mods` folder. For multiplayer, install **the exact same version on both server and all clients** (protocol `v2`).
+3. Rebind the key anytime under **Options → Controls → Key Binds → Spotting** (default: **C**). Adjust voice volume via **Music & Sounds → Voice** or the in-game mod config.
 
-### 两版共用功能
+Server settings are generated in `config/spotting-server.toml`:
 
-- 服务端沿视线选中 120 格内最近的存活生物或玩家，排除自己、旁观者、当前坐骑和盔甲架。实体碰撞箱前有阻挡视线的碰撞方块时无法标记。瞄空不进入 2 秒的成功冷却。
-- 标记成功后，目标发光 15 秒。此时可隔墙看到轮廓。半径以目标为中心，按三维直线距离计算，包含同维度 500 格边界。中途进出范围会更新，重新标记会刷新持续时间。
-- 仅使用原版轮廓，不强制加载区块或扩大实体追踪范围。**500 格是接收上限**。如果客户端未收到该实体或因渲染距离已将其剔除，便不会有轮廓或额外图标。
-- 索敌只给客户端额外的轮廓显示条件。它不会给目标添加药水状态，也不会清除原有的发光、队伍颜色等效果。
-- 女声从按键者身边发出，在同维度 48 格内按距离衰减，按键者也能听见。每位听众按自己客户端当前的游戏语言选取语音。中途靠近不会补播已经结束的提示。
-- 每种播报语言包含 91 个原版目标条目和 1 条通用提示，采用单声道 Vorbis 音频。按注册类型判断，不读自定义名或玩家昵称。
+| Field | Default | Meaning |
+| --- | ---: | --- |
+| `tracing_range` | `120.0` | Maximum line-of-sight range in blocks (`1.0` – `500.0`) |
+| `spotting_cd` | `2` | Cooldown after a successful spot in seconds (`0` – `3600`) |
+| `glowing_time` | `15` | Outline duration in seconds (`1` – `3600`) |
+| `glowing_radius` | `500` | Viewer reception radius around the target in blocks (`1` – `500`) |
+| `voice_radius` | `48` | Voice callout hearing radius around the spotter (`0` disables) |
 
-| 目标 | 中文 | 英文 | 日文（仅 26.1） |
+### Building & Voice Tooling
+
+- Build & run JUnit tests (requires JDK 21):
+  ```powershell
+  cd 1.21.1
+  .\gradlew.bat test build
+  ```
+- Run headless GameTest server:
+  ```powershell
+  .\gradlew.bat -PgameTests runGameTestServer
+  ```
+- Regenerate or customize TTSMaker voice packs:
+  1. `py tools/export-ttsmaker-scripts.py` — Exports ready-to-paste `zh.txt`, `en.txt`, `ja.txt` scripts (and short split parts) from `tools/voices.tsv`.
+  2. Convert with 1000 ms paragraph pause on TTSMaker and place `zh.mp3`, `en.mp3`, `ja.mp3` (or `.wav`) in `.work/ttsmaker/`.
+  3. `py tools/split-ttsmaker.py` — Automatically splits into 276 mono Vorbis clips and updates `sounds.json`.
+  4. `py tools/check-voices.py <jar-path>` — Verifies all 276 packaged `.ogg` clips decode cleanly and are audible.
+
+---
+
+<a id="简体中文"></a>
+
+## 简体中文
+
+参照 [Nova Committee 的 Spotting](https://github.com/Nova-Committee/Spotting) 玩法独立重写的非官方 NeoForge 索敌模组。按 **C** 标记准星指向的生物或其他玩家——隔墙显示按威胁度着色的发光轮廓、附带距离与方位情报，并内置完整**中 / 英 / 日三语少女音播报**，无需外置语音包、Vocalized、麦克风或在线语音服务。
+
+本项目遵循 [MIT 开源协议](LICENSE) 发布。音频署名见 [1.21.1/src/main/resources/CREDITS.txt](1.21.1/src/main/resources/CREDITS.txt)。
+
+### 版本状态说明
+
+| Minecraft | 模组版本 | NeoForge | Java | 当前状态 | 模组文件 |
+| --- | --- | --- | --- | --- | --- |
+| **1.21.1** | **v1.1.0** | 21.1.268 | 21 | **主力维护 / 推荐使用** | `spotting-neoforge-1.21.1-1.1.0.jar` |
+| 26.1 | v1.0.0 | 26.1.0.19-beta | 25 | *原始初始状态（暂未更新）* | `spotting-neoforge-26.1-1.0.0.jar` |
+
+> **关于 Minecraft 26.1 的说明**：`26.1` 目录目前保持在最初的原始状态（`v1.0.0`），暂时没有时间同步完善。以下所有新版三语少女音、客户端配置界面、威胁着色轮廓与指令功能均面向 **Minecraft 1.21.1（`v1.1.0`）**。
+
+---
+
+### Minecraft 1.21.1 · v1.1.0 核心特色
+
+#### 1. 内置中 / 英 / 日全套少女音播报（共 276 条）
+- **三语全覆盖**：通过 [TTSMaker](https://ttsmaker.cn/) 制作 **92 条中文 + 92 条英文 + 92 条日文** 清脆少女音播报（24 kHz 单声道 Ogg/Vorbis，采用自然人声响度标准化，去除旧版机械颤音滤镜）。
+- **完美兼容其他模组生物**：凡非原版（`minecraft` 命名空间以外）的存活生物，语音一律统一播报为 **“那里有怪物！” / "Monster spotted!" / "モンスターを発見！"**；文字提示仍会自动显示该模组生物的本地化名称（有自定义命名时同时展示）。
+- **智能语种回退**：在默认的 `AUTO` 模式下，简体/繁体/文言等中文语言使用中文播报，日语使用日文播报，**中、英、日以外的所有其他语言一律自动使用英语播报**。
+- **空间定位音效**：声音从索敌者位置发出，在同维度 48 格（可配置）内自然衰减，按键者本人与附近队友均可听到。
+
+| 目标 | 中文 | 英文 | 日文 |
 | --- | --- | --- | --- |
 | 苦力怕 | 那里有苦力怕！ | Creeper spotted! | クリーパーを発見！ |
-| 任何其他模组的生物 | 那里有怪物！ | Monster spotted! | モンスターを発見！ |
+| 任意其他模组生物 | 那里有怪物！ | Monster spotted! | モンスターを発見！ |
 
-## 服务端设置
+#### 2. 客户端独立配置（`config/spotting-client.toml` + 游戏内可视化界面）
+每位玩家可在联机时自由选择自己喜欢的播报国家与反馈风格，支持直接修改配置文件或在游戏内 **模组（Mods）→ 索敌 / Spotting → 配置（Config）** 中一键调节：
 
-首次进入世界后会生成 `config/spotting-server.toml`。单人游戏使用实例目录，联机使用服务器目录。停服后修改并重启，原版追踪范围仍然适用。
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `voice_language` | `AUTO` | 选择播报语音国家：`AUTO`（跟随游戏语言）、`ZH`（强制中文）、`EN`（强制英文）、`JA`（强制日文）、`OFF`（静音） |
+| `voice_volume` | `1.0` | 语音播报相对音量倍率（`0.1` ~ `2.0`） |
+| `voice_pitch` | `1.0` | 少女音音调微调（`0.75` ~ `1.35`） |
+| `notice_mode` | `CHAT` | 文字提示位置：`CHAT`（聊天栏）、`ACTION_BAR`（快捷栏上方）、`BOTH`（同时显示）、`OFF`（关闭） |
+| `show_distance_and_direction` | `true` | 在提示中附加目标相对你的距离（米）与八方位方向（如 `18m · 东北`） |
+| `colored_outline` | `true` | 目标没有计分板队伍时，按威胁等级为发光轮廓自动着色 |
+| `tactical_ping` | `true` | 索敌成功与冷却时播放轻柔的战术确认提示音 |
+| `swing_hand` | `true` | 按索敌键时挥动主手动作 |
+
+#### 3. 威胁等级动态轮廓 + 战术距离方位情报
+- **按威胁度智能着色（轮廓 + 文字同步）**：
+  - **Boss**（含 `c:bosses` 标签或最大生命 ≥ 100 的敌对生物，如末影龙、凋灵、监守者及模组 Boss）：**醒目洋红/紫色**（`#D966FF`，文字加粗）
+  - **敌对生物**：**红色**（`#FF5555`）
+  - **中立生物**（狼、末影人、猪灵、铁傀儡、蜜蜂等）：**黄色**（`#FFDD55`）——若在标记期间被激怒，轮廓会**实时切换为红色**！
+  - **友好生物**：**绿色**（`#55FF88`）
+  - **其他玩家**：**青色**（`#55EEFF`）
+- **无侵入渲染**：纯客户端轮廓附加，不给实体添加原版发光药水状态，也**绝不覆盖已有的计分板队伍颜色**。
+- **因人而异的距离与方位**：每位范围内的队友都会看到**相对自己当前位置**的距离与八方位方向（例如：`欲见晓 发现了 苦力怕（18m · 东北）`）。
+- **冷却轻提示**：冷却中按索敌键会在快捷栏上方提示剩余秒数（`索敌冷却中（1.4s）`），不刷屏聊天栏；瞄空不进入冷却。
+
+#### 4. 客户端快捷指令（秒切配音国家 & 试听）
+- `/spotting voice` — 查看当前语音配置与实际生效语种。
+- `/spotting voice <auto|zh|en|ja|off>` — 游戏内即时切换配音国家并自动保存到配置文件，同时播放试听。
+- `/spotting preview [生物ID]` — 随时试听任意生物的播报语音（例如 `/spotting preview creeper`、`/spotting preview ender_dragon`、`/spotting preview monster`）。
+
+#### 5. 专属进度成就
+位于原版 **冒险（Adventure）** 进度树下，玩家累计索敌次数支持跨死亡与重登持久化保存：
+- **敏锐侦察兵**（普通成就）：累计成功索敌 **100** 次。
+- **战场全知之眼**（挑战成就，奖励 500 经验）：累计成功索敌 **1000** 次。
+
+---
+
+### 安装与服务端配置
+
+1. 从 GitHub Releases、Modrinth 或仓库的 `dist/1.21.1/` 获取 `spotting-neoforge-1.21.1-1.1.0.jar`，升级前先移除旧版 Spotting JAR。
+2. 放入 `mods` 文件夹。联机时**服务端和所有客户端须安装同一版本**（网络协议升级为 `v2`）。
+3. 可在「选项 → 控制 → 按键绑定 → 索敌」修改按键（默认 **C**），在「音乐和声音 → 声音 / Voice」或模组配置界面调整音量。
+
+首次进入世界后会生成服务端配置 `config/spotting-server.toml`：
 
 | 字段 | 默认值 | 含义 |
 | --- | ---: | --- |
-| `tracing_range` | 120.0 | 最远瞄准距离，格 |
-| `spotting_cd` | 2 | 成功后冷却，秒 |
-| `glowing_time` | 15 | 轮廓持续时间，秒 |
-| `glowing_radius` | 500 | 目标周围的轮廓接收半径，格，上限 500 |
-| `voice_radius` | 48 | 按键者周围的语音半径，格，0 关闭 |
+| `tracing_range` | `120.0` | 最远视线索敌距离，格（`1.0` ~ `500.0`） |
+| `spotting_cd` | `2` | 索敌成功后冷却，秒（`0` ~ `3600`） |
+| `glowing_time` | `15` | 发光轮廓持续时长，秒（`1` ~ `3600`） |
+| `glowing_radius` | `500` | 目标周围的轮廓接收半径，格（`1` ~ `500`） |
+| `voice_radius` | `48` | 按键者周围语音传播半径，格（`0` 关闭） |
 
-## 开发与验证
+### 开发构建与音频制作工具
 
-`common` 保存共用玩法、网络、配置、客户端轮廓和声音资源。两个版本目录各自带 Gradle Wrapper、按键与声音适配以及 GameTest。请保留三个目录的相对位置。
+- 运行单元测试并构建 `1.21.1`（需 JDK 21）：
+  ```powershell
+  cd 1.21.1
+  .\gradlew.bat test build
+  ```
+- 运行无界面 GameTest 测试服：
+  ```powershell
+  .\gradlew.bat -PgameTests runGameTestServer
+  ```
+- 自定义/重制 TTSMaker 语音包：
+  1. 运行 `py tools/export-ttsmaker-scripts.py` 从 `tools/voices.tsv` 导出三语待粘贴文本（含短分卷）。
+  2. 在 TTSMaker 设置 **1000ms 段落停顿** 转换三语音频，放入 `.work/ttsmaker/`（命名为 `zh.mp3`、`en.mp3`、`ja.mp3` 或 `.wav`）。
+  3. 运行 `py tools/split-ttsmaker.py` 自动按静音切分为 276 条单声道 Vorbis `.ogg` 并刷新 `sounds.json`。
+  4. 运行 `py tools/check-voices.py <JAR路径>` 校验全部 276 条音频索引、声道、可解码性与响度。
 
-在目标版本目录内使用表中 JDK，运行 `.\gradlew.bat build` 执行单元测试并生成 `build/libs`。运行 `.\gradlew.bat -PgameTests runGameTestServer` 启动无界面测试服。Linux 或 macOS 可用 `sh ./gradlew`。首次构建需要联网获取依赖。测试场景及测试结构不会打进发行 JAR。
+---
 
-- JUnit 检查三维边界、语种选择和模组实体回退。GameTest 用苦力怕和僵尸检查视线选中、超距、遮挡、移除和瞄空，并检查请求、轮廓、清除和语音消息的编码与解码。
-- 已用两个版本各自的无界面测试服验证以上场景。尚未用多台图形客户端联机实测。建议复测时将两名玩家设为不同语言，一人对准苦力怕按 C，另一人观察轮廓并听语音。把配置中的发光半径临时调小至 20 格，可在原版实体追踪距离内验证进出边界。
-- 已附带预生成音频。台词见 `tools/voices.tsv`，1.21.1 构建时自动过滤日语播报，并优先使用该版本目录里的三条中文录音。重制共用音频可使用 Windows SAPI 的 Huihui 和 Zira、pyopenjtalk-plus 的 Mei 女声及 FFmpeg。依次运行 `tools/windows-voices.ps1`、`tools/japanese-voices.py` 和 `tools/encode.py`。执行 `python tools/check-voices.py <JAR路径>` 可验证所有语音的索引、声道、解码与非静音情况。
+## License / 开源协议
+
+This project is open-sourced under the [MIT License](LICENSE).
+本项目依据 [MIT 开源协议](LICENSE) 开源。
