@@ -1,14 +1,14 @@
 # 索敌 / Spotting · NeoForge
 
-这是参照 [Nova Committee 的 Spotting](https://github.com/Nova-Committee/Spotting) 玩法独立重写的非官方版本。按 **C** 标记准星指向的生物或其他玩家。使用原版的发光轮廓，三语女声已打包，无需 Vocalized、外置语音包、麦克风或在线语音服务。
+这是参照 [Nova Committee 的 Spotting](https://github.com/Nova-Committee/Spotting) 玩法独立重写的非官方版本。按 **C** 标记准星指向的生物或其他玩家。使用原版的发光轮廓，女声播报已打包，无需 Vocalized、外置语音包、麦克风或在线语音服务。
 
-本项目源码依照 [MIT License](LICENSE) 发布。日语 Mei 语音模型另遵循 CC BY 3.0，署名信息见 [CREDITS.txt](common/src/main/resources/CREDITS.txt)。
+本项目源码依照 [MIT License](LICENSE) 发布。1.21.1 的语音来源见 [CREDITS.txt](1.21.1/src/main/resources/CREDITS.txt)。26.1 使用的日语 Mei 语音模型另遵循 CC BY 3.0，署名信息见 [CREDITS.txt](common/src/main/resources/CREDITS.txt)。
 
 ## 安装
 
 | Minecraft | 构建和测试所用 NeoForge | Java | 放入 mods 的文件 |
 | --- | --- | --- | --- |
-| 1.21.1 | 21.1.268 | 21 | `spotting-neoforge-1.21.1-1.0.1.jar` |
+| 1.21.1 | 21.1.268 | 21 | `spotting-neoforge-1.21.1-1.0.3.jar` |
 | 26.1 | 26.1.0.19-beta | 25 | `spotting-neoforge-26.1-1.0.0.jar` |
 
 1. 从 [GitHub Releases](https://github.com/asutoroko/Spotting-NeoForge/releases) 或 `dist` 下载上表对应的 JAR。升级时先移除旧版 JAR。26.1 版限定 Minecraft 26.1，不适用于 26.1.1 或 26.1.2。
@@ -17,6 +17,18 @@
 4. 在「音乐和声音」中调整「声音 / Voice」类别和主音量。
 
 ## 使用效果
+
+### Minecraft 1.21.1 专属更新 · v1.0.3
+
+- 内置 92 条中文和 92 条英文播报。简体中文、繁体中文和文言等中文设置使用普通话。英语、日语及其他语言一律使用英文播报。
+- 已移除 1.21.1 安装包中的日语录音，保留日文按键说明和聊天翻译。切换游戏语言后，下次索敌即按新设置播放。
+- 26.1 仍提供中文、英文和日文播报，其他语言使用英文。
+
+### Minecraft 1.21.1 专属更新 · v1.0.2
+
+- 内置知更鸟自然音色的三条中文播报，语速为原试听的 1.12 倍，保持原音调。分别用于苦力怕、僵尸和其他模组生物的通用提示。
+- 使用中文游戏语言后直接生效。若已启用旧的知更鸟试听资源包，请将它停用，以免覆盖内置语音。其余中文台词和英文播报沿用此前的女声。
+- [试听这三条播报](dist/1.21.1/Robin-1.12x.wav) · [音频来源](1.21.1/src/main/resources/CREDITS.txt)
 
 ### Minecraft 1.21.1 专属更新 · [v1.0.1](RELEASE-1.0.1.md)
 
@@ -31,9 +43,9 @@
 - 仅使用原版轮廓，不强制加载区块或扩大实体追踪范围。**500 格是接收上限**。如果客户端未收到该实体或因渲染距离已将其剔除，便不会有轮廓或额外图标。
 - 索敌只给客户端额外的轮廓显示条件。它不会给目标添加药水状态，也不会清除原有的发光、队伍颜色等效果。
 - 女声从按键者身边发出，在同维度 48 格内按距离衰减，按键者也能听见。每位听众按自己客户端当前的游戏语言选取语音。中途靠近不会补播已经结束的提示。
-- 普通话覆盖简体、繁体等中文设置，日文使用日语，英语及未支持的语言使用英语。两版共用 91 个原版目标条目和 1 条通用提示，共 276 条单声道 Vorbis。按注册类型判断，不读自定义名或玩家昵称。
+- 每种播报语言包含 91 个原版目标条目和 1 条通用提示，采用单声道 Vorbis 音频。按注册类型判断，不读自定义名或玩家昵称。
 
-| 目标 | 中文 | 英文 | 日文 |
+| 目标 | 中文 | 英文 | 日文（仅 26.1） |
 | --- | --- | --- | --- |
 | 苦力怕 | 那里有苦力怕！ | Creeper spotted! | クリーパーを発見！ |
 | 任何其他模组的生物 | 那里有怪物！ | Monster spotted! | モンスターを発見！ |
@@ -58,4 +70,4 @@
 
 - JUnit 检查三维边界、语种选择和模组实体回退。GameTest 用苦力怕和僵尸检查视线选中、超距、遮挡、移除和瞄空，并检查请求、轮廓、清除和语音消息的编码与解码。
 - 已用两个版本各自的无界面测试服验证以上场景。尚未用多台图形客户端联机实测。建议复测时将两名玩家设为不同语言，一人对准苦力怕按 C，另一人观察轮廓并听语音。把配置中的发光半径临时调小至 20 格，可在原版实体追踪距离内验证进出边界。
-- 已附带预生成音频。台词见 `tools/voices.tsv`，署名与来源见 `common/src/main/resources/CREDITS.txt`。重制音频可使用 Windows SAPI 的 Huihui 和 Zira、pyopenjtalk-plus 的 Mei 女声及 FFmpeg。依次运行 `tools/windows-voices.ps1`、`tools/japanese-voices.py` 和 `tools/encode.py`。执行 `python tools/check-voices.py <JAR路径>` 可验证所有语音的索引、声道、解码与非静音情况。
+- 已附带预生成音频。台词见 `tools/voices.tsv`，1.21.1 构建时自动过滤日语播报，并优先使用该版本目录里的三条中文录音。重制共用音频可使用 Windows SAPI 的 Huihui 和 Zira、pyopenjtalk-plus 的 Mei 女声及 FFmpeg。依次运行 `tools/windows-voices.ps1`、`tools/japanese-voices.py` 和 `tools/encode.py`。执行 `python tools/check-voices.py <JAR路径>` 可验证所有语音的索引、声道、解码与非静音情况。

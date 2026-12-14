@@ -20,6 +20,13 @@ public class RulesTest {
         check("ja".equals(Rules.voiceLanguage("ja_jp")));
     }
 
+    @org.junit.Test public void bilingualCallouts() {
+        for (String zh : new String[]{"zh", "zh_cn", "zh_tw", "zh_hk", "ZH-CN", "lzh_cn"})
+            check("zh".equals(Rules.voiceLanguage(zh, false)));
+        for (String other : new String[]{"en_us", "en_gb", "ja", "ja_jp", "JA-JP", "ko_kr", "fr_fr", "de_de", ""})
+            check("en".equals(Rules.voiceLanguage(other, false)));
+    }
+
     @org.junit.Test public void entities() {
         check("creeper".equals(Rules.voiceName("minecraft", "creeper")));
         check("monster".equals(Rules.voiceName("example", "creeper")));

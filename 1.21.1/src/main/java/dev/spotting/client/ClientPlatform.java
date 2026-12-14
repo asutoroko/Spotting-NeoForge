@@ -34,7 +34,7 @@ final class ClientPlatform {
     static void speak(Messages.Callout voice) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
-        String lang = Rules.voiceLanguage(mc.getLanguageManager().getSelected());
+        String lang = Rules.voiceLanguage(mc.getLanguageManager().getSelected(), false);
         var sounds = mc.getSoundManager();
         String prefix = "voice/" + lang + "/";
         var key = ResourceLocation.fromNamespaceAndPath(Spotting.ID, prefix + voice.name());

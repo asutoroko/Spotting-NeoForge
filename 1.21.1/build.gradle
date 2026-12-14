@@ -3,14 +3,16 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.150'
 }
 
-version = '1.0.1'
+version = '1.0.3'
 group = 'dev.spotting'
 base.archivesName = "spotting-neoforge-${mc_version}"
 java.toolchain.languageVersion = JavaLanguageVersion.of(jdk as int)
 
 sourceSets {
     main.java.srcDir '../common/src/main/java'
-    main.resources.srcDir '../common/src/main/resources'
+    // Keep version-specific voice recordings ahead of the shared defaults.
+    main.resources.setSrcDirs(['src/main/resources', '../common/src/main/resources'])
+    main.resources.exclude 'assets/spotting/sounds/voice/ja/**', 'LICENSE-Mei.txt', 'assets/spotting/sounds.json'
     test.java.srcDir '../common/src/test/java'
 }
 neoForge {
@@ -41,9 +43,29 @@ jar {
 repositories { mavenCentral() }
 dependencies { testImplementation 'junit:junit:4.13.2' }
 tasks.named('test') { useJUnit() }
+// The shared index also contains Japanese events used by the 26.1 release.
+def sharedIndex = file('../common/src/main/resources/assets/spotting/sounds.json')
+def voiceResources = layout.buildDirectory.dir('generated/voiceResources')
+def bilingualIndex = tasks.register('bilingualIndex') {
+    inputs.file(sharedIndex)
+    outputs.dir(voiceResources)
+    doLast {
+        def events = new groovy.json.JsonSlurper().parse(sharedIndex, 'UTF-8')
+        events.keySet().removeAll { it.startsWith('voice/ja/') }
+        def output = voiceResources.get().file('assets/spotting/sounds.json').asFile
+        output.parentFile.mkdirs()
+        output.setText(groovy.json.JsonOutput.toJson(events), 'UTF-8')
+    }
+}
 processResources {
+    from(bilingualIndex)
     filteringCharset = 'UTF-8'
+    filesMatching(['CREDITS.txt', 'assets/spotting/sounds/voice/zh/*.ogg']) {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
     filesMatching('META-INF/neoforge.mods.toml') {
         expand(version: project.version, minecraft: mc_version, neo: neo_version)
+        filter { line -> line.startsWith('credits=') ?
+                "credits=\"Inspired by Nova Committee's Spotting. Chinese and English voices. See CREDITS.txt.\"" : line }
     }
 }

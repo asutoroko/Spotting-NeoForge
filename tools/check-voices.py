@@ -5,15 +5,23 @@ import concurrent.futures, csv, json, os, subprocess, sys, zipfile, array, math
 base = Path(__file__).resolve().parent
 with (base / 'voices.tsv').open(encoding='utf8') as script:
     names = {row['id'] for row in csv.DictReader(script, delimiter='\t')}
-paths = {'voice/' + lang + '/' + name for name in names for lang in ['en','zh','ja']}
+languages = ['en', 'zh', 'ja']
 assert 'monster' in names and len(names) == 92
 root = 'assets/spotting/'
 if len(sys.argv) > 1:
     jar = zipfile.ZipFile(sys.argv[1])
     assert jar.testzip() is None
     read = lambda p: jar.read(root + p)
+    metadata = jar.read('META-INF/neoforge.mods.toml').decode('utf8')
+    if 'versionRange="[1.21.1]"' in metadata:
+        version = next(line.split('"')[1] for line in metadata.splitlines() if line.startswith('version='))
+        if version not in ('1.0.0', '1.0.1', '1.0.2'):
+            languages = ['en', 'zh']
 else:
     read = lambda p: (base.parent / 'common/src/main/resources' / root / p).read_bytes()
+paths = {'voice/' + lang + '/' + name for name in names for lang in languages}
+if len(sys.argv) > 1:
+    assert {p for p in jar.namelist() if p.endswith('.ogg')} == {root + 'sounds/' + key + '.ogg' for key in paths}
 index = json.loads(read('sounds.json'))
 assert set(index) == paths
 def check(key):
