@@ -1,0 +1,10 @@
+Spotting / 索敌 — unofficial NeoForge implementation.
+Gameplay reference: Nova Committee, https://github.com/Nova-Committee/Spotting
+No original mod code, artwork, or voice files are bundled.
+Chinese and English lines synthesized locally with Microsoft Huihui and Zira.
+Japanese lines synthesized with pyopenjtalk-plus and the "Mei" HTS voice
+by the MMDAgent Project Team, Nagoya Institute of Technology.
+https://github.com/tsukumijima/pyopenjtalk-plus
+Mei voice license: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+See LICENSE-Mei.txt. Lines were synthesized, filtered, normalized and encoded as Vorbis.
+The voice model and speech engines are not included.

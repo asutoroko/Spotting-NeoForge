@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT License, see LICENSE and CREDITS.txt"
+
+[[mods]]
+modId="spotting"
+version="${version}"
+displayName="索敌 / Spotting"
+description="Mark a living target and call it out in each listener's language. Unofficial NeoForge edition."
+credits="Inspired by Nova Committee's Spotting. Japanese voice: Mei, MMDAgent Project Team."
+
+[[mixins]]
+config="spotting.mixins.json"
+
+[[dependencies.spotting]]
+modId="neoforge"
+type="required"
+versionRange="[${neo},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.spotting]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft}]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,2210 @@
+{
+  "voice/zh/allay": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/allay",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/armadillo": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/armadillo",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/axolotl": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/axolotl",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/bat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/bat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/bee": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/bee",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/blaze": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/blaze",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/bogged": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/bogged",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/breeze": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/breeze",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/camel": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/camel",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/camel_husk": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/camel_husk",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/cat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/cat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/cave_spider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/cave_spider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/chicken": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/chicken",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/cod": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/cod",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/copper_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/copper_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/cow": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/cow",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/creaking": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/creaking",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/creeper": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/creeper",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/dolphin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/dolphin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/donkey": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/donkey",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/drowned": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/drowned",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/elder_guardian": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/elder_guardian",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/ender_dragon": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/ender_dragon",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/enderman": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/enderman",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/endermite": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/endermite",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/evoker": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/evoker",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/fox": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/fox",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/frog": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/frog",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/ghast": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/ghast",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/giant": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/giant",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/glow_squid": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/glow_squid",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/goat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/goat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/guardian": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/guardian",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/happy_ghast": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/happy_ghast",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/hoglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/hoglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/husk": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/husk",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/illusioner": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/illusioner",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/iron_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/iron_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/llama": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/llama",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/magma_cube": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/magma_cube",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/mannequin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/mannequin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/mooshroom": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/mooshroom",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/mule": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/mule",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/nautilus": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/nautilus",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/ocelot": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/ocelot",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/panda": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/panda",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/parched": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/parched",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/parrot": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/parrot",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/phantom": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/phantom",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/pig": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/pig",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/piglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/piglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/piglin_brute": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/piglin_brute",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/pillager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/pillager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/player": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/player",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/polar_bear": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/polar_bear",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/pufferfish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/pufferfish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/rabbit": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/rabbit",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/ravager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/ravager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/salmon": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/salmon",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/sheep": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/sheep",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/shulker": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/shulker",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/silverfish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/silverfish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/skeleton": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/skeleton",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/skeleton_horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/skeleton_horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/slime": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/slime",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/sniffer": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/sniffer",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/snow_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/snow_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/spider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/spider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/squid": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/squid",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/stray": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/stray",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/strider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/strider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/tadpole": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/tadpole",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/trader_llama": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/trader_llama",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/tropical_fish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/tropical_fish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/turtle": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/turtle",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/vex": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/vex",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/villager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/villager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/vindicator": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/vindicator",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/wandering_trader": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/wandering_trader",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/warden": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/warden",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/witch": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/witch",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/wither": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/wither",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/wither_skeleton": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/wither_skeleton",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/wolf": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/wolf",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/zoglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/zoglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/zombie": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/zombie",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/zombie_horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/zombie_horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/zombie_nautilus": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/zombie_nautilus",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/zombie_villager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/zombie_villager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/zombified_piglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/zombified_piglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/zh/monster": {
+    "sounds": [
+      {
+        "name": "spotting:voice/zh/monster",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/allay": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/allay",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/armadillo": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/armadillo",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/axolotl": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/axolotl",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/bat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/bat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/bee": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/bee",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/blaze": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/blaze",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/bogged": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/bogged",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/breeze": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/breeze",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/camel": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/camel",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/camel_husk": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/camel_husk",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/cat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/cat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/cave_spider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/cave_spider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/chicken": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/chicken",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/cod": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/cod",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/copper_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/copper_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/cow": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/cow",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/creaking": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/creaking",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/creeper": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/creeper",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/dolphin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/dolphin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/donkey": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/donkey",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/drowned": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/drowned",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/elder_guardian": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/elder_guardian",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/ender_dragon": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/ender_dragon",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/enderman": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/enderman",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/endermite": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/endermite",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/evoker": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/evoker",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/fox": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/fox",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/frog": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/frog",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/ghast": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/ghast",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/giant": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/giant",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/glow_squid": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/glow_squid",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/goat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/goat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/guardian": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/guardian",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/happy_ghast": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/happy_ghast",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/hoglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/hoglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/husk": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/husk",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/illusioner": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/illusioner",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/iron_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/iron_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/llama": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/llama",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/magma_cube": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/magma_cube",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/mannequin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/mannequin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/mooshroom": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/mooshroom",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/mule": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/mule",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/nautilus": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/nautilus",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/ocelot": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/ocelot",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/panda": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/panda",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/parched": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/parched",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/parrot": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/parrot",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/phantom": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/phantom",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/pig": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/pig",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/piglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/piglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/piglin_brute": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/piglin_brute",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/pillager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/pillager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/player": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/player",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/polar_bear": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/polar_bear",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/pufferfish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/pufferfish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/rabbit": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/rabbit",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/ravager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/ravager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/salmon": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/salmon",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/sheep": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/sheep",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/shulker": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/shulker",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/silverfish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/silverfish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/skeleton": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/skeleton",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/skeleton_horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/skeleton_horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/slime": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/slime",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/sniffer": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/sniffer",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/snow_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/snow_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/spider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/spider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/squid": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/squid",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/stray": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/stray",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/strider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/strider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/tadpole": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/tadpole",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/trader_llama": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/trader_llama",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/tropical_fish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/tropical_fish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/turtle": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/turtle",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/vex": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/vex",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/villager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/villager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/vindicator": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/vindicator",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/wandering_trader": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/wandering_trader",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/warden": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/warden",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/witch": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/witch",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/wither": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/wither",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/wither_skeleton": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/wither_skeleton",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/wolf": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/wolf",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/zoglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/zoglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/zombie": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/zombie",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/zombie_horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/zombie_horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/zombie_nautilus": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/zombie_nautilus",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/zombie_villager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/zombie_villager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/zombified_piglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/zombified_piglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/en/monster": {
+    "sounds": [
+      {
+        "name": "spotting:voice/en/monster",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/allay": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/allay",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/armadillo": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/armadillo",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/axolotl": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/axolotl",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/bat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/bat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/bee": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/bee",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/blaze": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/blaze",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/bogged": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/bogged",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/breeze": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/breeze",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/camel": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/camel",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/camel_husk": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/camel_husk",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/cat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/cat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/cave_spider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/cave_spider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/chicken": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/chicken",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/cod": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/cod",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/copper_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/copper_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/cow": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/cow",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/creaking": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/creaking",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/creeper": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/creeper",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/dolphin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/dolphin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/donkey": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/donkey",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/drowned": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/drowned",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/elder_guardian": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/elder_guardian",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/ender_dragon": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/ender_dragon",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/enderman": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/enderman",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/endermite": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/endermite",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/evoker": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/evoker",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/fox": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/fox",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/frog": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/frog",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/ghast": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/ghast",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/giant": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/giant",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/glow_squid": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/glow_squid",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/goat": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/goat",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/guardian": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/guardian",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/happy_ghast": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/happy_ghast",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/hoglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/hoglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/husk": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/husk",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/illusioner": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/illusioner",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/iron_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/iron_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/llama": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/llama",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/magma_cube": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/magma_cube",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/mannequin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/mannequin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/mooshroom": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/mooshroom",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/mule": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/mule",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/nautilus": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/nautilus",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/ocelot": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/ocelot",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/panda": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/panda",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/parched": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/parched",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/parrot": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/parrot",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/phantom": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/phantom",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/pig": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/pig",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/piglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/piglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/piglin_brute": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/piglin_brute",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/pillager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/pillager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/player": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/player",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/polar_bear": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/polar_bear",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/pufferfish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/pufferfish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/rabbit": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/rabbit",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/ravager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/ravager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/salmon": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/salmon",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/sheep": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/sheep",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/shulker": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/shulker",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/silverfish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/silverfish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/skeleton": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/skeleton",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/skeleton_horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/skeleton_horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/slime": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/slime",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/sniffer": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/sniffer",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/snow_golem": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/snow_golem",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/spider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/spider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/squid": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/squid",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/stray": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/stray",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/strider": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/strider",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/tadpole": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/tadpole",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/trader_llama": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/trader_llama",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/tropical_fish": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/tropical_fish",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/turtle": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/turtle",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/vex": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/vex",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/villager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/villager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/vindicator": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/vindicator",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/wandering_trader": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/wandering_trader",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/warden": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/warden",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/witch": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/witch",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/wither": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/wither",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/wither_skeleton": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/wither_skeleton",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/wolf": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/wolf",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/zoglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/zoglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/zombie": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/zombie",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/zombie_horse": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/zombie_horse",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/zombie_nautilus": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/zombie_nautilus",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/zombie_villager": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/zombie_villager",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/zombified_piglin": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/zombified_piglin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice/ja/monster": {
+    "sounds": [
+      {
+        "name": "spotting:voice/ja/monster",
+        "attenuation_distance": 48
+      }
+    ]
+  }
+}

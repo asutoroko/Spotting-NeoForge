@@ -1,0 +1,17 @@
+Minecraft 1.21.1
+BUILD SUCCESSFUL in 3s
+JUnit | suites: RulesTest | tests: 3 | failures: 0 | errors: 0 | skipped: 0
+[16:45:34] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+BUILD SUCCESSFUL in 32s
+Voice validation | 276 / 276 mono Vorbis files decoded | duration 0.65 to 1.62 s
+No live multiplayer client session was run.
+
+Minecraft 26.1
+BUILD SUCCESSFUL in 4s
+JUnit | suites: RulesTest | tests: 3 | failures: 0 | errors: 0 | skipped: 0
+[16:45:59] [Server thread/INFO] [minecraft/GameTestRunner]: Running test environment 'spotting:aim' batch 0 (1 tests)...
+[16:45:59] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+BUILD SUCCESSFUL in 20s
+Voice validation | 276 / 276 mono Vorbis files decoded | duration 0.65 to 1.62 s
+No live multiplayer client session was run.
+
