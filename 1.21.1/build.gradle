@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.150'
 }
 
-version = '1.0.0'
+version = '1.0.1'
 group = 'dev.spotting'
 base.archivesName = "spotting-neoforge-${mc_version}"
 java.toolchain.languageVersion = JavaLanguageVersion.of(jdk as int)
@@ -34,6 +34,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
     sourceSets.main.resources.srcDir 'src/gametest/resources'
 }
 jar {
+    from('../LICENSE')
     exclude 'dev/spotting/AimGameTests*', 'dev/spotting/WireChecks*'
     exclude 'data/spotting/structure/aim.nbt'
 }

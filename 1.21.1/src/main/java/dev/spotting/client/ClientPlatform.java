@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
@@ -24,6 +25,9 @@ final class ClientPlatform {
     }
 
     static void request() {
+        var player = Minecraft.getInstance().player;
+        if (player == null || !player.isAlive() || player.isSpectator()) return;
+        player.swing(InteractionHand.MAIN_HAND);
         PacketDistributor.sendToServer(Messages.Request.INSTANCE);
     }
 

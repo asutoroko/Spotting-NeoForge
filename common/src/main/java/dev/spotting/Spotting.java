@@ -10,6 +10,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -59,6 +60,7 @@ public final class Spotting {
         Mark mark = marks.computeIfAbsent(target.getUUID(), ignored -> new Mark(target));
         mark.expires = tick + Settings.DURATION.get() * 20L;
         mark.sync(tick, true);
+        NeoForge.EVENT_BUS.post(new Spotted(player, target, mark.viewers));
 
         int radius = Settings.VOICE_RADIUS.get();
         if (radius == 0) return;
@@ -116,6 +118,19 @@ public final class Spotting {
         marks.clear();
         ready.clear();
         tick = 0;
+    }
+
+    // Fires once for a successful request, never for a viewer entering range later.
+    public static final class Spotted extends Event {
+        public final ServerPlayer spotter;
+        public final LivingEntity target;
+        public final Set<ServerPlayer> viewers;
+
+        private Spotted(ServerPlayer spotter, LivingEntity target, Set<ServerPlayer> viewers) {
+            this.spotter = spotter;
+            this.target = target;
+            this.viewers = Set.copyOf(viewers);
+        }
     }
 
     private static final class Mark {
