@@ -1,6 +1,46 @@
+# Scratch & temporary audio generation files
 .work/
+tools/ttsmaker/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Gradle, Java & Minecraft dev outputs
 **/.gradle/
 **/build/
 **/run/
+**/out/
+**/bin/
+*.class
+hs_err_pid*.log
+replay_pid*.log
+**/logs/
+**/crash-reports/
+
+# Python tooling caches
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDEs & editors
 .idea/
 *.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Local environment / secrets
+.env
+.env.*
